@@ -1,0 +1,36 @@
+{
+  "name": "a-seat-to-study",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Smart Study Space Availability Management System for Lovely Professional University",
+  "scripts": {
+    "start": "node backend/src/server.js",
+    "server": "node backend/src/server.js",
+    "seed": "node backend/src/seeders/seed.js",
+    "db:neon:migrate": "node backend/src/seeders/migrateNeon.js",
+    "db:neon:sync": "node backend/src/seeders/migrateNeon.js --sync",
+    "client": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "lint": "npx eslint firestore.rules && npm --prefix frontend run lint",
+    "dev": "node backend/src/server.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1186.0",
+    "@aws-sdk/s3-request-presigner": "^3.1186.0",
+    "@neon/config": "^1.14.18",
+    "@neon/env": "^2.1.21",
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.8.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.5.0",
+    "pg": "^8.23.1",
+    "read-excel-file": "^9.3.25"
+  },
+  "devDependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "eslint": "^10.16.0"
+  }
+}

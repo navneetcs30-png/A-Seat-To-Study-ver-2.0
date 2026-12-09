@@ -1,0 +1,354 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated LPU student or administrator profile synced via Firebase Auth",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication UID matching the document ID"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Full display name of the user"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Verified email address (PII)"
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional Google profile picture URL"
+        },
+        "registrationNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "University registration number"
+        },
+        "department": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Academic school or department"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Optional student contact phone number (PII)"
+        },
+        "authProvider": {
+          "type": "string",
+          "enum": ["google", "otp"],
+          "description": "Authentication provider used"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "email",
+        "registrationNumber",
+        "department",
+        "authProvider",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRegistry": {
+      "title": "AdminRegistry",
+      "description": "Trusted registry of authorized university administrators (non-secret profile metadata only; passwords are never stored in Firestore)",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Administrator login username"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "name", "createdAt"]
+    },
+    "FavoriteClassroom": {
+      "title": "FavoriteClassroom",
+      "description": "Bookmarked study classroom stored under a student user profile",
+      "type": "object",
+      "properties": {
+        "classroomId": {
+          "type": "integer"
+        },
+        "roomNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "buildingNumber": {
+          "type": "integer"
+        },
+        "floorNumber": {
+          "type": "integer"
+        },
+        "seatingCapacity": {
+          "type": "integer"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "classroomId",
+        "roomNumber",
+        "displayName",
+        "buildingNumber",
+        "floorNumber",
+        "seatingCapacity",
+        "userId",
+        "createdAt"
+      ]
+    },
+    "SeatReservation": {
+      "title": "SeatReservation",
+      "description": "Student study seat reservation request and administrator review status",
+      "type": "object",
+      "properties": {
+        "reservationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "studentEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "registrationNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "classroomId": {
+          "type": "integer"
+        },
+        "roomNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "buildingNumber": {
+          "type": "integer"
+        },
+        "floorNumber": {
+          "type": "integer"
+        },
+        "reservationDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "startTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+        },
+        "endTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+        },
+        "durationMinutes": {
+          "type": "integer"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "seatNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "APPROVED", "REJECTED", "CANCELLED"]
+        },
+        "adminRemarks": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "reservationId",
+        "userId",
+        "studentName",
+        "studentEmail",
+        "registrationNumber",
+        "classroomId",
+        "roomNumber",
+        "displayName",
+        "buildingNumber",
+        "floorNumber",
+        "reservationDate",
+        "startTime",
+        "endTime",
+        "durationMinutes",
+        "purpose",
+        "seatNumber",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SystemSetting": {
+      "title": "SystemSetting",
+      "description": "University space allocation policy parameters managed by administrators",
+      "type": "object",
+      "properties": {
+        "settingKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "maxReservationMinutes": {
+          "type": "integer"
+        },
+        "operatingStart": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+        },
+        "operatingEnd": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "settingKey",
+        "maxReservationMinutes",
+        "operatingStart",
+        "operatingEnd",
+        "updatedBy",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profiles with owner/admin-only PII isolation"
+    },
+    "/users/{userId}/favorites/{classroomId}": {
+      "schema": { "$ref": "#/entities/FavoriteClassroom" },
+      "description": "Student bookmarked classrooms scoped under parent user profile"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRegistry" },
+      "description": "Trusted administrator access control registry"
+    },
+    "/reservations/{reservationId}": {
+      "schema": { "$ref": "#/entities/SeatReservation" },
+      "description": "Student seat reservation requests synced for real-time tracking and review"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Campus reservation policy configuration managed by administrators"
+    }
+  }
+}

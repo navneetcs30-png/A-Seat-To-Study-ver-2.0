@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased font-sans selection:bg-sky-500 selection:text-white transition-colors duration-200;
+  }
+}
+
+/* LPU Aerial Campus Background with balanced dark navy overlay */
+.bg-lpu-campus {
+  background-image: 
+    linear-gradient(rgba(10, 22, 42, 0.72), rgba(15, 23, 42, 0.84)),
+    url('/images/lpu-campus.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Deep Midnight Dark Mode for Landing & Auth Pages */
+.bg-lpu-campus-dark {
+  background-image: 
+    linear-gradient(rgba(5, 11, 24, 0.86), rgba(9, 19, 36, 0.94)),
+    url('/images/lpu-campus.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Daylight Frosted Mode for Landing & Auth Pages */
+.bg-lpu-campus-light {
+  background-image: 
+    linear-gradient(rgba(241, 245, 249, 0.82), rgba(224, 242, 254, 0.88)),
+    url('/images/lpu-campus.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+@media (max-width: 768px) {
+  .bg-lpu-campus,
+  .bg-lpu-campus-dark,
+  .bg-lpu-campus-light {
+    background-attachment: scroll;
+  }
+}
+
+.glass-card-dark-elevated {
+  background: rgba(15, 23, 42, 0.86);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: 0 20px 44px -12px rgba(2, 6, 23, 0.72);
+}
+
+.glass-card-light-elevated {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(203, 213, 225, 0.92);
+  box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.14);
+}
+
+.bg-study-hero {
+  background-image: 
+    linear-gradient(rgba(10, 25, 47, 0.55), rgba(15, 23, 42, 0.65)),
+    url('/images/lpu-campus.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.bg-study-banner {
+  background-image: 
+    linear-gradient(135deg, rgba(12, 24, 41, 0.92) 0%, rgba(15, 35, 58, 0.88) 55%, rgba(2, 132, 199, 0.45) 100%),
+    url('/images/lpu-campus.webp');
+  background-size: cover;
+  background-position: center 40%;
+}
+
+.bg-library-hero {
+  background-image: 
+    linear-gradient(135deg, rgba(15, 23, 42, 0.90) 0%, rgba(30, 27, 75, 0.85) 55%, rgba(2, 132, 199, 0.40) 100%),
+    url('/images/lpu-campus.webp');
+  background-size: cover;
+  background-position: center;
+}
+
+.bg-university-pattern {
+  background-color: #0c1829;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(2, 132, 199, 0.25) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(30, 58, 138, 0.4) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(15, 23, 42, 0.8) 0px, transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+}
+
+.glass-card-dark {
+  background: rgba(15, 23, 42, 0.84);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 24px 48px -12px rgba(2, 6, 23, 0.65);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Intro Animation Keyframes */
+@keyframes introMarkIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.82) translateY(10px);
+    filter: blur(8px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.04) translateY(0);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes introTextReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introTaglineReveal {
+  0% {
+    opacity: 0;
+    letter-spacing: -0.5px;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 0.5px;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introRingPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.animate-intro-mark {
+  animation: introMarkIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-intro-text {
+  animation: introTextReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+}
+
+.animate-intro-tagline {
+  animation: introTaglineReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.75s forwards;
+}
+
+.animate-intro-pulse {
+  animation: introRingPulse 1.8s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-intro-mark,
+  .animate-intro-text,
+  .animate-intro-tagline,
+  .animate-intro-pulse {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

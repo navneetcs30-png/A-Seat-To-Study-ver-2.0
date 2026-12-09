@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80" fill="none">
+  <defs>
+    <linearGradient id="lightSeatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+    <linearGradient id="lightGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+  </defs>
+
+  <!-- Logo Mark -->
+  <g transform="translate(6, 6) scale(0.68)">
+    <rect x="4" y="4" width="92" height="92" rx="26" fill="#0A192F" stroke="rgba(2,132,199,0.3)" stroke-width="2" />
+    
+    <!-- Sunburst Radiance -->
+    <g opacity="0.35">
+      <line x1="50" y1="50" x2="50" y2="15" stroke="url(#lightGoldGrad)" stroke-width="1.5" stroke-linecap="round" />
+      <line x1="50" y1="50" x2="32" y2="18" stroke="url(#lightGoldGrad)" stroke-width="1.5" stroke-linecap="round" />
+      <line x1="50" y1="50" x2="68" y2="18" stroke="url(#lightGoldGrad)" stroke-width="1.5" stroke-linecap="round" />
+    </g>
+
+    <!-- Open Book Base -->
+    <path d="M50 56 C40 50 25 51 18 55 C18 64 25 72 48 74 C49.5 74 50 72 50 70 Z" fill="url(#lightSeatGrad)" opacity="0.9" />
+    <path d="M50 56 C60 50 75 51 82 55 C82 64 75 72 52 74 C50.5 74 50 72 50 70 Z" fill="url(#lightSeatGrad)" />
+    <path d="M50 54 L50 74" stroke="#BAE6FD" stroke-width="2.5" stroke-linecap="round" />
+
+    <!-- Chair Backrest -->
+    <path d="M38 32 C38 24 62 24 62 32 C62 42 59 48 57 52 C54 53 46 53 43 52 C41 48 38 42 38 32 Z" fill="url(#lightGoldGrad)" />
+    <path d="M44 32 C44 28 56 28 56 32 C56 40 54 45 50 46 C46 45 44 40 44 32 Z" fill="#0A192F" />
+
+    <!-- Armrests -->
+    <path d="M30 45 C30 43 35 43 37 44 L41 46 C41 48 39 50 37 50 L33 49 C31 49 30 47 30 45 Z" fill="#F8FAFC" />
+    <path d="M70 45 C70 43 65 43 63 44 L59 46 C59 48 61 50 63 50 L67 49 C69 49 70 47 70 45 Z" fill="#F8FAFC" />
+
+    <!-- Base -->
+    <path d="M47 73 L47 79 C47 80 45 82 42 84 L38 86" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M53 73 L53 79 C53 80 55 82 58 84 L62 86" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M50 73 L50 85" stroke="#0284C7" stroke-width="3" stroke-linecap="round" />
+    <circle cx="50" cy="85.5" r="2.5" fill="#F59E0B" />
+
+    <!-- Intellect Star -->
+    <polygon points="50,15 52,21 58,22 53,26 55,32 50,28 45,32 47,26 42,22 48,21" fill="#F59E0B" />
+  </g>
+
+  <!-- Typography -->
+  <text x="88" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="900" fill="#0F172A" letter-spacing="-0.5">
+    A Seat To Study
+  </text>
+  <text x="88" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#0284C7" letter-spacing="0.2">
+    Find Your Space. Focus on Your Future.
+  </text>
+  <text x="312" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#D97706">
+    • LPU
+  </text>
+</svg>

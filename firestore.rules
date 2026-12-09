@@ -1,0 +1,310 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ==========================================
+    // PRIMITIVE HELPERS
+    // ==========================================
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'navneetraj533@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // ==========================================
+    // VALIDATION BLUEPRINTS (Anti-Update-Gap)
+    // ==========================================
+    function isValidUser(data) {
+      return data.keys().hasAll([
+          'uid', 'name', 'email', 'registrationNumber',
+          'department', 'authProvider', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'name', 'email', 'photoUrl', 'registrationNumber',
+          'department', 'phoneNumber', 'authProvider', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 500))
+        && data.registrationNumber is string && data.registrationNumber.size() >= 1 && data.registrationNumber.size() <= 32 && data.registrationNumber.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.department is string && data.department.size() >= 1 && data.department.size() <= 120
+        && (!('phoneNumber' in data) || (data.phoneNumber is string && data.phoneNumber.size() <= 20))
+        && data.authProvider is string && data.authProvider in ['google', 'otp']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdmin(data) {
+      return data.keys().hasAll(['uid', 'email', 'name', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'username', 'email', 'name', 'createdAt'])
+        && isValidId(data.uid)
+        && (!('username' in data) || (data.username is string && data.username.size() >= 1 && data.username.size() <= 60))
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.createdAt is timestamp;
+    }
+
+    function isValidFavorite(data) {
+      return data.keys().hasAll([
+          'classroomId', 'roomNumber', 'displayName', 'buildingNumber',
+          'floorNumber', 'seatingCapacity', 'userId', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'classroomId', 'roomNumber', 'displayName', 'buildingNumber',
+          'floorNumber', 'seatingCapacity', 'userId', 'createdAt'
+        ])
+        && data.classroomId is int && data.classroomId > 0
+        && data.roomNumber is string && data.roomNumber.size() >= 1 && data.roomNumber.size() <= 20
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 40
+        && data.buildingNumber is int && data.buildingNumber > 0
+        && data.floorNumber is int && data.floorNumber > 0
+        && data.seatingCapacity is int && data.seatingCapacity > 0 && data.seatingCapacity <= 1000
+        && isValidId(data.userId)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidReservation(data) {
+      return data.keys().hasAll([
+          'reservationId', 'userId', 'studentName', 'studentEmail', 'registrationNumber',
+          'classroomId', 'roomNumber', 'displayName', 'buildingNumber', 'floorNumber',
+          'reservationDate', 'startTime', 'endTime', 'durationMinutes',
+          'purpose', 'seatNumber', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'reservationId', 'userId', 'studentName', 'studentEmail', 'registrationNumber',
+          'classroomId', 'roomNumber', 'displayName', 'buildingNumber', 'floorNumber',
+          'reservationDate', 'startTime', 'endTime', 'durationMinutes',
+          'purpose', 'seatNumber', 'status', 'adminRemarks', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.reservationId) && data.reservationId.size() <= 64
+        && isValidId(data.userId)
+        && data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 120
+        && data.studentEmail is string && data.studentEmail.size() >= 3 && data.studentEmail.size() <= 254
+        && data.registrationNumber is string && data.registrationNumber.size() >= 1 && data.registrationNumber.size() <= 32 && data.registrationNumber.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.classroomId is int && data.classroomId > 0
+        && data.roomNumber is string && data.roomNumber.size() >= 1 && data.roomNumber.size() <= 20
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 40
+        && data.buildingNumber is int && data.buildingNumber > 0
+        && data.floorNumber is int && data.floorNumber > 0
+        && data.reservationDate is string && data.reservationDate.size() == 10 && data.reservationDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.startTime is string && data.startTime.size() == 5 && data.startTime.matches('^[0-2][0-9]:[0-5][0-9]$')
+        && data.endTime is string && data.endTime.size() == 5 && data.endTime.matches('^[0-2][0-9]:[0-5][0-9]$')
+        && data.durationMinutes is int && data.durationMinutes > 0 && data.durationMinutes <= 480
+        && data.purpose is string && data.purpose.size() >= 1 && data.purpose.size() <= 300
+        && data.seatNumber is string && data.seatNumber.size() >= 1 && data.seatNumber.size() <= 80
+        && data.status is string && data.status in ['PENDING', 'APPROVED', 'REJECTED', 'CANCELLED']
+        && (!('adminRemarks' in data) || (data.adminRemarks is string && data.adminRemarks.size() <= 500))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSetting(data) {
+      return data.keys().hasAll([
+          'settingKey', 'maxReservationMinutes', 'operatingStart',
+          'operatingEnd', 'updatedBy', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'settingKey', 'maxReservationMinutes', 'operatingStart',
+          'operatingEnd', 'updatedBy', 'updatedAt'
+        ])
+        && isValidId(data.settingKey) && data.settingKey.size() <= 64
+        && data.maxReservationMinutes is int && data.maxReservationMinutes >= 15 && data.maxReservationMinutes <= 480
+        && data.operatingStart is string && data.operatingStart.size() == 5 && data.operatingStart.matches('^[0-2][0-9]:[0-5][0-9]$')
+        && data.operatingEnd is string && data.operatingEnd.size() == 5 && data.operatingEnd.matches('^[0-2][0-9]:[0-5][0-9]$')
+        && isValidId(data.updatedBy)
+        && data.updatedAt is timestamp;
+    }
+
+    // ==========================================
+    // COLLECTION: /users/{userId} (PII Isolated)
+    // ==========================================
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isValidUser(incoming())
+        && isOwner(userId)
+        && incoming().uid == userId
+        && incoming().email == request.auth.token.email
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isValidUser(incoming())
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+          || (
+            isOwner(userId)
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'photoUrl', 'registrationNumber', 'department', 'phoneNumber', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isValidId(userId) && isAdmin();
+
+      // SUBCOLLECTION: /users/{userId}/favorites/{classroomId} (Master Gate)
+      match /favorites/{classroomId} {
+        allow get: if isValidId(userId) && isValidId(classroomId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(classroomId)
+          && isValidFavorite(incoming())
+          && isOwner(userId)
+          && incoming().userId == userId
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if false;
+
+        allow delete: if isVerified()
+          && isValidId(userId)
+          && isValidId(classroomId)
+          && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    // ==========================================
+    // COLLECTION: /admins/{userId}
+    // ==========================================
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isValidAdmin(incoming())
+        && isAdmin()
+        && incoming().uid == userId
+        && incoming().createdAt == request.time;
+
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isValidAdmin(incoming())
+        && isAdmin()
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['username', 'name', 'email']);
+
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // ==========================================
+    // COLLECTION: /reservations/{reservationId}
+    // ==========================================
+    match /reservations/{reservationId} {
+      allow get: if isValidId(reservationId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+
+      allow create: if isVerified()
+        && isValidId(reservationId)
+        && isValidReservation(incoming())
+        && incoming().reservationId == reservationId
+        && incoming().userId == request.auth.uid
+        && incoming().studentEmail == request.auth.token.email
+        && incoming().status == 'PENDING'
+        && !('adminRemarks' in incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+
+      allow update: if isVerified()
+        && isValidId(reservationId)
+        && isValidReservation(incoming())
+        && incoming().reservationId == existing().reservationId
+        && incoming().userId == existing().userId
+        && incoming().studentEmail == existing().studentEmail
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Tier 1: Administrator Review Action (Approve/Reject/Reassign Seat)
+          (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'adminRemarks', 'seatNumber', 'updatedAt'
+            ])
+          )
+          ||
+          // Tier 2: Student Cancel Action (Locked once terminal)
+          (
+            existing().userId == request.auth.uid
+            && !(existing().status in ['REJECTED', 'CANCELLED'])
+            && incoming().status == 'CANCELLED'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isValidId(reservationId) && isAdmin();
+    }
+
+    // ==========================================
+    // COLLECTION: /settings/{settingId}
+    // ==========================================
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId) && isSignedIn();
+      allow list: if isAdmin();
+
+      allow create: if isVerified()
+        && isValidId(settingId)
+        && isValidSetting(incoming())
+        && isAdmin()
+        && incoming().settingKey == settingId
+        && incoming().updatedBy == request.auth.uid
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerified()
+        && isValidId(settingId)
+        && isValidSetting(incoming())
+        && isAdmin()
+        && incoming().settingKey == existing().settingKey
+        && incoming().updatedBy == request.auth.uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'maxReservationMinutes', 'operatingStart', 'operatingEnd', 'updatedBy', 'updatedAt'
+        ]);
+
+      allow delete: if isValidId(settingId) && isAdmin();
+    }
+  }
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Soft Backdrop glow for contrast on dark pages -->
+  <circle cx="60" cy="60" r="58" fill="#FFFFFF" stroke="#000000" stroke-width="4.5" />
+  
+  <!-- Outer Ring Text Track -->
+  <circle cx="60" cy="60" r="41" fill="#FFFFFF" stroke="#000000" stroke-width="3" />
+
+  <!-- Radiating Rising Sun Fan (LPU Orange) -->
+  <path d="M 28 60 A 32 32 0 0 1 92 60 Z" fill="#F36F21" />
+
+  <!-- Sun Rays (Black radiating lines) -->
+  <line x1="60" y1="60" x2="31" y2="52" stroke="#000000" stroke-width="3" />
+  <line x1="60" y1="60" x2="40" y2="39" stroke="#000000" stroke-width="3" />
+  <line x1="60" y1="60" x2="52" y2="29" stroke="#000000" stroke-width="3" />
+  <line x1="60" y1="60" x2="68" y2="29" stroke="#000000" stroke-width="3" />
+  <line x1="60" y1="60" x2="80" y2="39" stroke="#000000" stroke-width="3" />
+  <line x1="60" y1="60" x2="89" y2="52" stroke="#000000" stroke-width="3" />
+  <line x1="28" y1="60" x2="92" y2="60" stroke="#000000" stroke-width="3.5" />
+
+  <!-- Curved Text Top: LOVELY PROFESSIONAL UNIVERSITY -->
+  <path id="lpuTopCurve" d="M 14 60 A 46 46 0 1 1 106 60" fill="none" />
+  <text font-size="8" font-weight="900" font-family="system-ui, -apple-system, sans-serif" fill="#000000" letter-spacing="0.5">
+    <textPath href="#lpuTopCurve" startOffset="50%" text-anchor="middle">
+      LOVELY PROFESSIONAL UNIVERSITY
+    </textPath>
+  </text>
+
+  <!-- Curved Text Bottom: PUNJAB (INDIA) -->
+  <path id="lpuBottomCurve" d="M 106 60 A 46 46 0 0 1 14 60" fill="none" />
+  <text font-size="8.5" font-weight="900" font-family="system-ui, -apple-system, sans-serif" fill="#000000" letter-spacing="1">
+    <textPath href="#lpuBottomCurve" startOffset="50%" text-anchor="middle">
+      • PUNJAB (INDIA) •
+    </textPath>
+  </text>
+</svg>
